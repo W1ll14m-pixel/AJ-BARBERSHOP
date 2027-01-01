@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Scissors, Users, CalendarDays, TrendingUp, ChevronRight, Clock } from 'lucide-react';
-import { useApp, getClienteById, getBarberoById, getServicioById, formatFecha, formatHora } from '../context/AppContext';
+import { useApp, getClienteById, getBarberoById, getServicioById, formatHora } from '../context/AppContext';
+import { diaLocal, esDelDia } from '../utils/fechas';
 import { StatCard, Card, Avatar } from '../components/ui';
 
 export default function Dashboard() {
@@ -9,13 +10,10 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const { sillas, registros, citas, clientes, barberos, servicios } = state;
 
-  const hoy = useMemo(() => {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  }, []);
+  const hoy = diaLocal();
 
   const registrosHoy = useMemo(
-    () => registros.filter(r => r.fin?.startsWith(hoy)),
+    () => registros.filter(r => esDelDia(r.fin, hoy)),
     [registros, hoy]
   );
 

@@ -2,12 +2,13 @@
  * Utilidades para manejo de fechas y filtros en citas
  * Extracted para mejorar legibilidad y reutilización
  */
+import { diaLocal, sumarDias } from './fechas';
 
 /**
  * Obtiene la fecha actual en formato ISO (YYYY-MM-DD)
  */
 export function getTodayDate() {
-  return new Date().toISOString().split('T')[0];
+  return diaLocal();
 }
 
 /**
@@ -15,9 +16,7 @@ export function getTodayDate() {
  * Suma 7 días a la fecha actual
  */
 export function getWeekEndDate() {
-  const date = new Date();
-  date.setDate(date.getDate() + 7);
-  return date.toISOString().split('T')[0];
+  return sumarDias(7);
 }
 
 /**

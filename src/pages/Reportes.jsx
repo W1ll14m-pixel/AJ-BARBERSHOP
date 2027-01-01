@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { TrendingUp, Scissors, Users, Award } from 'lucide-react';
 import { useApp, getClienteById, getBarberoById, getServicioById, formatFecha, formatHora } from '../context/AppContext';
+import { diaLocal, esDelDia, esDelMes } from '../utils/fechas';
 import { StatCard } from '../components/ui';
 
 function Section({ title, children }) {
@@ -16,11 +17,11 @@ export default function Reportes() {
   const { state } = useApp();
   const { registros, barberos, clientes, servicios } = state;
 
-  const hoy = new Date().toISOString().split('T')[0];
+  const hoy = diaLocal();
   const mesActual = hoy.slice(0, 7);
 
-  const registrosHoy = useMemo(() => registros.filter(r => r.fin?.startsWith(hoy)), [registros, hoy]);
-  const registrosMes  = useMemo(() => registros.filter(r => r.fin?.startsWith(mesActual)), [registros, mesActual]);
+  const registrosHoy = useMemo(() => registros.filter(r => esDelDia(r.fin, hoy)), [registros, hoy]);
+  const registrosMes  = useMemo(() => registros.filter(r => esDelMes(r.fin, mesActual)), [registros, mesActual]);
 
   const ingresoHoy = useMemo(() => registrosHoy.reduce((a, r) => a + (r.cobrado || 0), 0), [registrosHoy]);
   const ingresoMes  = useMemo(() => registrosMes.reduce((a, r) => a + (r.cobrado || 0), 0), [registrosMes]);

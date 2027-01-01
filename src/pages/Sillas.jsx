@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Plus, CheckCircle, Scissors, Clock, X } from 'lucide-react';
 import { useApp, getClienteById, getBarberoById, getServicioById, sugerirFechaCita, formatHora } from '../context/AppContext';
+import { diaLocal } from '../utils/fechas';
 import Modal from '../components/Modal';
 import { BtnPrimary, BtnOutline, SelectField, Avatar, Badge, Card } from '../components/ui';
 
@@ -199,7 +200,7 @@ function ModalFinalizar({ open, silla, onClose, onConfirm, clientes, barberos, s
                 type="date"
                 value={fechaManual}
                 onChange={e => setFechaManual(e.target.value)}
-                min={new Date().toISOString().split('T')[0]}
+                min={diaLocal()}
                 className="w-full border-b border-[#e8e8e8] focus:border-[#0a0a0a] bg-transparent py-2 text-[14px] text-[#0a0a0a] outline-none"
               />
             </div>

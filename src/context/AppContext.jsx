@@ -1,4 +1,5 @@
 import { createContext, useContext, useReducer, useEffect } from 'react';
+import { sumarDias } from '../utils/fechas';
 
 /* ─── Datos iniciales de demostración ─── */
 const INITIAL_BARBEROS = [
@@ -250,9 +251,7 @@ export function getServicioById(servicios, id) {
   return servicios.find(s => s.id === id);
 }
 export function sugerirFechaCita(semanas = 3) {
-  const d = new Date();
-  d.setDate(d.getDate() + semanas * 7);
-  return d.toISOString().split('T')[0];
+  return sumarDias(semanas * 7);
 }
 export function formatFecha(iso) {
   if (!iso) return '—';
