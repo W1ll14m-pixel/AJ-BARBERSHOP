@@ -54,4 +54,4 @@ There is no server. Each phone keeps its own data in the browser, so two phones 
 
 ---
 
-William Lujan Arispe, Cochabamba, Bolivia. [Portfolio](https://w1ll14m-pixel.github.io/en/) · [LinkedIn](https://www.linkedin.com/in/william-lujan-arispe) · wlujan619@gmail.com
+William Lujan Arispe, Cochabamba, Bolivia. [Portfolio](https://w1ll14m-pixel.github.io/en/) · [LinkedIn](https://www.linkedin.com/in/william-lujan-arispe)
