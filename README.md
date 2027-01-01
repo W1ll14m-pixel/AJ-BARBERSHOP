@@ -18,9 +18,9 @@ A phone app that runs a barbershop's day: who is in each chair, what was charged
 
 ## A bug I found in my own app
 
-![Before and after: the same Bs 70 haircut, missing from the day's income and then counted](docs/caja-de-noche.jpg)
+![Before and after: the same haircut for 70 bolivianos, missing from the day's income and then counted](docs/caja-de-noche.jpg)
 
-**How to see it.** At 9:30 PM in Bolivia, finish a service and charge Bs 70. The home screen said the shop had made Bs 0 that day. Booking "in 2 weeks" on a Tuesday gave a Wednesday.
+**How to see it.** At 9:30 PM in Bolivia, finish a service and charge 70 bolivianos. The home screen said the shop had made 0 that day. Booking "in 2 weeks" on a Tuesday gave a Wednesday.
 
 **Why.** The app took the day from `toISOString()`, which answers with London's date. In Bolivia, from 8 PM on, that is already tomorrow.
 
@@ -51,6 +51,8 @@ React 19, React Router, Tailwind CSS 4, Vite 7, vite-plugin-pwa and Vitest. The 
 ## What it doesn't have yet
 
 There is no server. Each phone keeps its own data in the browser, so two phones don't share it. `backend/` and `database/` are a first draft of that server and its tables, and nothing uses them yet.
+
+The app is from February 2026. In April I used it again as coursework for a software engineering class: the notes in `docs/` and the commits that say *Actividad* come from there.
 
 ---
 
