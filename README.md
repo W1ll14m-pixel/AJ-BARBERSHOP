@@ -20,11 +20,11 @@ A phone app that runs a barbershop's day: who is in each chair, what was charged
 
 ![Before and after: the same Bs 70 haircut, missing from the day's income and then counted](docs/caja-de-noche.jpg)
 
-**How to see it.** At 9:30 pm in Bolivia, finish a service and charge Bs 70. The home screen said the shop had made Bs 0 that day. Booking "in 2 weeks" on a Tuesday gave a Wednesday.
+**How to see it.** At 9:30 PM in Bolivia, finish a service and charge Bs 70. The home screen said the shop had made Bs 0 that day. Booking "in 2 weeks" on a Tuesday gave a Wednesday.
 
-**Why.** The app took the day from `toISOString()`, which answers with London's date. In Bolivia, from 8 pm on, that is already tomorrow.
+**Why.** The app took the day from `toISOString()`, which answers with London's date. In Bolivia, from 8 PM on, that is already tomorrow.
 
-**The fix.** One function gives the day where the phone is, in [`src/utils/fechas.js`](src/utils/fechas.js), and every screen uses it. [`tests/unit/fechas.test.js`](tests/unit/fechas.test.js) sets the clock to 9:30 pm in La Paz. Against the old code, two of its four tests fail.
+**The fix.** One function gives the day where the phone is, in [`src/utils/fechas.js`](src/utils/fechas.js), and every screen uses it. [`tests/unit/fechas.test.js`](tests/unit/fechas.test.js) sets the clock to 9:30 PM in La Paz. Against the old code, two of its four tests fail.
 
 I look for bugs like this one in other people's apps before they launch: [w1ll14m-pixel.github.io/en](https://w1ll14m-pixel.github.io/en/).
 
